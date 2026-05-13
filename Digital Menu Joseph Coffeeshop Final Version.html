@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joseph Coffeeshop — Menu</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #F5F0E8;
+      --dark-brown: #2C1A0E;
+      --medium-brown: #3D2314;
+      --orange: #C4521A;
+      --amber: #D4940A;
+      --gold: #C9A84C;
+      --light-beige: #EDE7D9;
+      --warm-gray: #8C7B6B;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      color: var(--dark-brown);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(160deg, #2C1A0E 0%, #3D2314 45%, #5C3420 100%);
+      min-height: 260px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px 60px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(196, 82, 26, 0.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(201, 168, 76, 0.15) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-grain {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      border: 2px solid rgba(201,168,76,0.6);
+      border-radius: 50%;
+      width: 90px;
+      height: 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .hero-badge::before {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 50%;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 12vw, 5rem);
+      color: #F5F0E8;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: var(--gold);
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      text-align: center;
+      margin-top: 6px;
+      position: relative;
+    }
+
+    .hero-since {
+      font-size: 0.7rem;
+      color: rgba(245,240,232,0.45);
+      letter-spacing: 0.2em;
+      margin-top: 10px;
+      position: relative;
+    }
+
+    .steam-line {
+      position: absolute;
+      bottom: 0;
+      left: 0; right: 0;
+      height: 40px;
+      background: linear-gradient(to bottom, transparent, var(--cream));
+    }
+
+    /* ===== LANGUAGE TOGGLE BUTTON ===== */
+    .lang-btn-wrap {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 10;
+    }
+
+    .lang-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,0.10);
+      border: 1.5px solid rgba(201,168,76,0.55);
+      border-radius: 30px;
+      padding: 7px 14px 7px 10px;
+      cursor: pointer;
+      transition: background 0.22s, border-color 0.22s, transform 0.18s;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .lang-btn:hover {
+      background: rgba(255,255,255,0.18);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .lang-btn:active {
+      transform: scale(0.96);
+    }
+
+    .lang-flag {
+      font-size: 1.05rem;
+      line-height: 1;
+      transition: opacity 0.2s;
+    }
+
+    .lang-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+
+    .lang-icon {
+      display: flex;
+      align-items: center;
+      color: rgba(201,168,76,0.7);
+      transition: transform 0.3s ease;
+    }
+
+    .lang-btn:hover .lang-icon {
+      transform: rotate(20deg);
+    }
+
+    /* Toast notification */
+    .lang-toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--dark-brown);
+      color: var(--cream);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 10px 20px;
+      border-radius: 30px;
+      border: 1px solid rgba(201,168,76,0.35);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 999;
+      letter-spacing: 0.03em;
+    }
+
+    .lang-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== SEARCH ===== */
+    .search-wrap {
+      background: var(--cream);
+      padding: 14px 16px 6px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 12px rgba(44,26,14,0.08);
+    }
+
+    .search-inner {
+      display: flex;
+      align-items: center;
+      background: white;
+      border: 1.5px solid #E2D9CC;
+      border-radius: 14px;
+      padding: 10px 14px;
+      gap: 10px;
+      transition: border-color 0.2s;
+    }
+
+    .search-inner:focus-within {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(196,82,26,0.1);
+    }
+
+    .search-inner input {
+      border: none;
+      outline: none;
+      flex: 1;
+      font-size: 0.9rem;
+      background: transparent;
+      color: var(--dark-brown);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .search-inner input::placeholder { color: #B8A898; }
+
+    /* ===== CATEGORY NAV ===== */
+    .cat-nav {
+      background: var(--cream);
+      padding: 10px 16px 12px;
+      position: sticky;
+      top: 57px;
+      z-index: 40;
+      border-bottom: 1px solid rgba(44,26,14,0.08);
+    }
+
+    .cat-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+    }
+
+    .cat-scroll::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      flex-shrink: 0;
+      padding: 7px 16px;
+      border-radius: 30px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+      border: 1.5px solid transparent;
+      scroll-snap-align: start;
+      letter-spacing: 0.02em;
+      background: white;
+      color: var(--warm-gray);
+      border-color: #E2D9CC;
+    }
+
+    .cat-pill.active,
+    .cat-pill:hover {
+      background: var(--dark-brown);
+      color: var(--cream);
+      border-color: var(--dark-brown);
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .main-content {
+      padding: 20px 14px 40px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* ===== SECTION HEADER ===== */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      margin-top: 32px;
+    }
+
+    .section-header:first-child { margin-top: 4px; }
+
+    .section-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--dark-brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.7rem;
+      letter-spacing: 0.06em;
+      color: var(--dark-brown);
+      line-height: 1;
+    }
+
+    .section-divider {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(44,26,14,0.2), transparent);
+    }
+
+    /* ===== MENU CARD ===== */
+    .menu-card {
+      background: white;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 1px 4px rgba(44,26,14,0.06);
+      border: 1px solid rgba(226,217,204,0.7);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-card:active {
+      transform: scale(0.98);
+    }
+
+    .menu-card.bestseller::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, var(--orange), var(--amber));
+      border-radius: 4px 0 0 4px;
+    }
+
+    .card-left { flex: 1; min-width: 0; }
+
+    .card-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--dark-brown);
+      letter-spacing: 0.01em;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 0.75rem;
+      color: var(--warm-gray);
+      margin-top: 3px;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    .card-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge-bestseller {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: linear-gradient(135deg, #FFF0E8, #FFE4D0);
+      color: var(--orange);
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+      border: 1px solid rgba(196,82,26,0.2);
+      letter-spacing: 0.02em;
+    }
+
+    .card-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .card-price {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--dark-brown);
+      white-space: nowrap;
+    }
+
+    .price-unit {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 500;
+      color: var(--warm-gray);
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== PETIT DEJEUNER SPECIAL CARDS ===== */
+    .formule-card {
+      background: linear-gradient(135deg, var(--dark-brown), #3D2314);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 10px;
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .formule-card::before {
+      content: '';
+      position: absolute;
+      top: -30px; right: -30px;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.12);
+    }
+
+    .formule-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+    }
+
+    .formule-desc {
+      font-size: 0.75rem;
+      color: rgba(245,240,232,0.7);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    .formule-price {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: white;
+      margin-top: 10px;
+    }
+
+    /* ===== EMPTY STATE ===== */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--warm-gray);
+    }
+
+    .empty-state .icon { font-size: 3rem; margin-bottom: 12px; }
+    .empty-state p { font-size: 0.95rem; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--dark-brown);
+      color: var(--cream);
+      text-align: center;
+      padding: 32px 20px 28px;
+      margin-top: 20px;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+
+    .footer-tagline {
+      font-size: 0.72rem;
+      color: rgba(245,240,232,0.5);
+      letter-spacing: 0.2em;
+      margin-top: 2px;
+    }
+
+    .footer-divider {
+      width: 50px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.4;
+      margin: 16px auto;
+    }
+
+    .footer-credit {
+      font-size: 0.78rem;
+      color: rgba(245,240,232,0.6);
+      margin-bottom: 14px;
+    }
+
+    .footer-credit span {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .btn-instagram {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      color: white;
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 11px 22px;
+      border-radius: 30px;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-instagram:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(253,29,29,0.3);
+    }
+
+    /* ===== SCROLL TO TOP ===== */
+    .scroll-top {
+      position: fixed;
+      bottom: 24px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      background: var(--dark-brown);
+      color: var(--cream);
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(44,26,14,0.3);
+      z-index: 100;
+      border: none;
+      font-size: 1.1rem;
+      transition: background 0.2s;
+    }
+
+    .scroll-top.visible { display: flex; }
+    .scroll-top:hover { background: var(--orange); }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .menu-card, .formule-card {
+      animation: fadeInUp 0.35s ease both;
+    }
+
+    @keyframes langPop {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(0.92); }
+      70%  { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .lang-btn.pop {
+      animation: langPop 0.35s ease;
+    }
+
+    /* No results */
+    #no-results { display: none; }
+
+    /* Section visibility */
+    .menu-section { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-grain"></div>
+
+  <!-- Language Toggle Button -->
+  <div class="lang-btn-wrap">
+    <button class="lang-btn" id="langToggle" aria-label="Switch language">
+      <svg class="lang-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="2" y1="12" x2="22" y2="12"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+      <span class="lang-flag" id="langFlag">🇬🇧</span>
+      <span class="lang-label" id="langLabel">English</span>
+    </button>
+  </div>
+
+  <div class="hero-badge">
+    <span style="font-size:1.4rem;">☕</span>
+    <span style="font-size:0.45rem; color:var(--gold); letter-spacing:0.15em; margin-top:2px;">EST. 2025</span>
+  </div>
+  <h1 class="hero-title">JOSEPH</h1>
+  <p class="hero-subtitle">Coffee Shop</p>
+  <p class="hero-since" id="heroSince">✦ Starting Since 2025 ✦</p>
+  <div class="steam-line"></div>
+</header>
+
+<!-- Toast notification -->
+<div class="lang-toast" id="langToast"></div>
+
+<!-- ===== STICKY SEARCH ===== -->
+<div class="search-wrap">
+  <div class="search-inner">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B8A898" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="searchInput" placeholder="Rechercher une boisson, un plat…" autocomplete="off" />
+    <button id="clearSearch" style="display:none; background:none; border:none; cursor:pointer; color:#B8A898; font-size:1.1rem; padding:0; line-height:1;">✕</button>
+  </div>
+</div>
+
+<!-- ===== CATEGORY NAV ===== -->
+<nav class="cat-nav">
+  <div class="cat-scroll" id="catScroll">
+    <button class="cat-pill active" data-cat="all">🌟 <span class="cat-label">Tout</span></button>
+    <button class="cat-pill" data-cat="petit-dejeuner">🥐 <span class="cat-label">Petit Déj.</span></button>
+    <button class="cat-pill" data-cat="cafe">☕ <span class="cat-label">Café</span></button>
+    <button class="cat-pill" data-cat="the">🍵 <span class="cat-label">Thé</span></button>
+    <button class="cat-pill" data-cat="chocolat">🍫 <span class="cat-label">Chocolat</span></button>
+    <button class="cat-pill" data-cat="milkshake">🥛 <span class="cat-label">Milkshake</span></button>
+    <button class="cat-pill" data-cat="smoothie">🍹 <span class="cat-label">Smoothie</span></button>
+    <button class="cat-pill" data-cat="cocktail">🍸 <span class="cat-label">Cocktail</span></button>
+    <button class="cat-pill" data-cat="mojito">🌿 <span class="cat-label">Mojito</span></button>
+    <button class="cat-pill" data-cat="jus">🍊 <span class="cat-label">Jus</span></button>
+    <button class="cat-pill" data-cat="soft">💧 <span class="cat-label">Soft Drink</span></button>
+    <button class="cat-pill" data-cat="crepe">🥞 <span class="cat-label">Crêpe</span></button>
+    <button class="cat-pill" data-cat="pancake">🫓 <span class="cat-label">Pancake</span></button>
+    <button class="cat-pill" data-cat="gauffre">🧇 <span class="cat-label">Gauffre</span></button>
+    <button class="cat-pill" data-cat="patisserie">🎂 <span class="cat-label">Pâtisserie</span></button>
+    <button class="cat-pill" data-cat="cheesecake">🍰 <span class="cat-label">Cheesecake</span></button>
+    <button class="cat-pill" data-cat="omelette">🍳 <span class="cat-label">Omelette</span></button>
+    <button class="cat-pill" data-cat="jwejem">🥗 <span class="cat-label">Jwejem</span></button>
+    <button class="cat-pill" data-cat="glace">🍦 <span class="cat-label">Glace</span></button>
+    <button class="cat-pill" data-cat="chicha">💨 <span class="cat-label">Chicha</span></button>
+  </div>
+</nav>
+
+<!-- ===== MAIN ===== -->
+<main class="main-content" id="mainContent">
+  <div id="no-results" class="empty-state">
+    <div class="icon">🔍</div>
+    <p id="noResultsText">Aucun résultat trouvé.<br/>Essayez un autre mot-clé.</p>
+  </div>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-logo">JOSEPH</div>
+  <div class="footer-tagline">— COFFEE SHOP —</div>
+  <div class="footer-divider"></div>
+  <div class="footer-credit" id="footerCredit">Conçu par <span>Wael Thamri</span></div>
+  <a class="btn-instagram" href="https://www.instagram.com/joseph.coffeeshop" target="_blank" rel="noopener">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    @joseph.coffeeshop
+  </a>
+</footer>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scrollTopBtn" aria-label="Remonter en haut">↑</button>
+
+<script>
+// ============================================================
+//  LANGUAGE STATE
+// ============================================================
+let currentLang = 'fr';
+
+const ui = {
+  fr: {
+    searchPlaceholder: 'Rechercher une boisson, un plat…',
+    noResults: 'Aucun résultat trouvé.<br/>Essayez un autre mot-clé.',
+    footerCredit: 'Conçu par',
+    bestsellerBadge: 'Coup de ❤️',
+    catLabels: ['Tout','Petit Déj.','Café','Thé','Chocolat','Milkshake','Smoothie','Cocktail','Mojito','Jus','Soft Drink','Crêpe','Pancake','Gauffre','Pâtisserie','Cheesecake','Omelette','Jwejem','Glace','Chicha'],
+    toast: '🇫🇷  Menu en Français',
+    langFlag: '🇬🇧',
+    langLabel: 'English',
+    heroSince: '✦ Starting Since 2025 ✦'
+  },
+  en: {
+    searchPlaceholder: 'Search a drink, a dish…',
+    noResults: 'No results found.<br/>Try a different keyword.',
+    footerCredit: 'Designed by',
+    bestsellerBadge: 'Fan Favourite ❤️',
+    catLabels: ['All','Breakfast','Coffee','Tea','Hot Choc.','Milkshake','Smoothie','Cocktail','Mojito','Juice','Soft Drink','Crêpe','Pancake','Waffle','Pastry','Cheesecake','Omelette','Jwejem','Ice Cream','Shisha'],
+    toast: '🇬🇧  Menu in English',
+    langFlag: '🇫🇷',
+    langLabel: 'Français',
+    heroSince: '✦ Est. Since 2025 ✦'
+  }
+};
+
+// ============================================================
+//   MENU DATA — bilingual
+// ============================================================
+const menuData = [
+  // ── PETIT DÉJEUNER ──────────────────────────────────────
+  {
+    id: 'petit-dejeuner',
+    label:    { fr: 'Petit Déjeuner',  en: 'Breakfast' },
+    icon: '🥐',
+    items: [
+      {
+        name: { fr: 'Bonjorno',  en: 'Bonjorno' },
+        desc: { fr: 'Café, Eau 0,5L, Cake, Jus',             en: 'Coffee, Water 0.5L, Cake, Juice' },
+        price: '6,500', bestseller: false, formule: true
+      },
+      {
+        name: { fr: 'Lovely',   en: 'Lovely' },
+        desc: { fr: 'Café, Eau 0,5L, Omelette, Jus',         en: 'Coffee, Water 0.5L, Omelette, Juice' },
+        price: '8,000', bestseller: true, formule: true
+      },
+      {
+        name: { fr: 'Joseph',   en: 'Joseph' },
+        desc: { fr: 'Café, Eau 0,5L, Cake, Omelette, Jus, Tartine, Beurre, Confiture', en: 'Coffee, Water 0.5L, Cake, Omelette, Juice, Toast, Butter, Jam' },
+        price: '10,000', bestseller: true, formule: true
+      }
+    ]
+  },
+
+  // ── CAFÉ ────────────────────────────────────────────────
+  {
+    id: 'cafe',
+    label: { fr: 'Café', en: 'Coffee' },
+    icon: '☕',
+    items: [
+      { name: { fr: 'Café Express',      en: 'Espresso'          }, desc: { fr: '', en: '' }, price: '2,000', bestseller: false },
+      { name: { fr: 'Café Cappucin',     en: 'Cappuccino'        }, desc: { fr: '', en: '' }, price: '2,500', bestseller: false },
+      { name: { fr: 'Café Américain',    en: 'Americano'         }, desc: { fr: '', en: '' }, price: '2,500', bestseller: false },
+      { name: { fr: 'Café Direct',       en: 'Filter Coffee'     }, desc: { fr: '', en: '' }, price: '2,800', bestseller: false },
+      { name: { fr: 'Café Nutella',      en: 'Nutella Coffee'    }, desc: { fr: '', en: '' }, price: '5,500', bestseller: true  },
+      { name: { fr: 'Café Spéculos',     en: 'Speculoos Coffee'  }, desc: { fr: '', en: '' }, price: '5,500', bestseller: true  },
+      { name: { fr: 'Chocolat au Lait',  en: 'Milk Chocolate'    }, desc: { fr: '', en: '' }, price: '3,000', bestseller: false },
+      { name: { fr: 'Café Brownies',     en: 'Brownies Coffee'   }, desc: { fr: '', en: '' }, price: '5,000', bestseller: false },
+      { name: { fr: 'Café Cookies',      en: 'Cookies Coffee'    }, desc: { fr: '', en: '' }, price: '5,000', bestseller: false },
+      { name: { fr: 'Cappuccino',        en: 'Cappuccino'        }, desc: { fr: '', en: '' }, price: '4,000', bestseller: false },
+      { name: { fr: 'Café Glacé',        en: 'Iced Coffee'       }, desc: { fr: 'Morjen, Nutella, Spéculos', en: 'Morjen, Nutella, Speculoos' }, price: '6,500', bestseller: true },
+      { name: { fr: 'Frapuccino',        en: 'Frappuccino'       }, desc: { fr: 'Caramel, Noisette, Vanille, Chocolat', en: 'Caramel, Hazelnut, Vanilla, Chocolate' }, price: '6,500', bestseller: true },
+      { name: { fr: 'Arôme',            en: 'Flavour Shot'       }, desc: { fr: 'Caramel, Noisette, Vanille', en: 'Caramel, Hazelnut, Vanilla' }, price: '1,500', bestseller: false },
+      { name: { fr: 'Supplément Nestlé', en: 'Nestlé Add-on'    }, desc: { fr: '', en: '' }, price: '2,000', bestseller: false }
+    ]
+  },
+
+  // ── THÉ ─────────────────────────────────────────────────
+  {
+    id: 'the',
+    label: { fr: 'Thé', en: 'Tea' },
+    icon: '🍵',
+    items: [
+      { name: { fr: 'Thé Menthe',      en: 'Mint Tea'       }, desc: { fr: '', en: '' }, price: '2,000', bestseller: false },
+      { name: { fr: 'Thé Amande',      en: 'Almond Tea'     }, desc: { fr: '', en: '' }, price: '4,000', bestseller: false },
+      { name: { fr: 'Thé Pignon',      en: 'Pine Nut Tea'   }, desc: { fr: '', en: '' }, price: '7,000', bestseller: false },
+      { name: { fr: 'Thé Fruits Secs', en: 'Dried Fruit Tea'}, desc: { fr: '', en: '' }, price: '7,000', bestseller: false },
+      { name: { fr: 'Infusion',        en: 'Herbal Infusion'}, desc: { fr: '', en: '' }, price: '2,500', bestseller: false }
+    ]
+  },
+
+  // ── CHOCOLAT ────────────────────────────────────────────
+  {
+    id: 'chocolat',
+    label: { fr: 'Chocolat', en: 'Hot Chocolate' },
+    icon: '🍫',
+    items: [
+      { name: { fr: 'Chocolat Chaud',    en: 'Hot Chocolate'         }, desc: { fr: '', en: '' },              price: '6,000', bestseller: false },
+      { name: { fr: 'Chocolat Gourmand', en: 'Gourmet Chocolate'     }, desc: { fr: '', en: '' },              price: '7,000', bestseller: true  },
+      { name: { fr: 'Chocolat Glacé',   en: 'Iced Chocolate'        }, desc: { fr: 'Chantilly', en: 'Whipped Cream' }, price: '6,000', bestseller: false }
+    ]
+  },
+
+  // ── MILKSHAKE ───────────────────────────────────────────
+  {
+    id: 'milkshake',
+    label: { fr: 'Milkshake', en: 'Milkshake' },
+    icon: '🥛',
+    items: [
+      { name: { fr: 'Milkshake Nutella',   en: 'Nutella Milkshake'          }, desc: { fr: '', en: '' },                              price: '9,000',  bestseller: true  },
+      { name: { fr: 'Milkshake Bananella', en: 'Bananella Milkshake'        }, desc: { fr: 'Nutella, Banane', en: 'Nutella, Banana' }, price: '10,000', bestseller: false },
+      { name: { fr: 'Milkshake Pistella',  en: 'Pistella Milkshake'         }, desc: { fr: 'Nutella, Pistache', en: 'Nutella, Pistachio' }, price: '10,000', bestseller: false },
+      { name: { fr: 'Milkshake Oreo',      en: 'Oreo Milkshake'             }, desc: { fr: '', en: '' },                              price: '9,000',  bestseller: false },
+      { name: { fr: 'Milkshake Vanille',   en: 'Vanilla Milkshake'          }, desc: { fr: '', en: '' },                              price: '7,000',  bestseller: false },
+      { name: { fr: 'Virgin Spéculos',     en: 'Virgin Speculoos'           }, desc: { fr: '', en: '' },                              price: '9,000',  bestseller: false },
+      { name: { fr: 'Milkshake Pistache',  en: 'Pistachio Milkshake'        }, desc: { fr: '', en: '' },                              price: '9,000',  bestseller: false },
+      { name: { fr: 'Milkshake Snickers',  en: 'Snickers Milkshake'         }, desc: { fr: '', en: '' },                              price: '9,000',  bestseller: false },
+      { name: { fr: 'Milkshake Joseph',    en: 'Joseph Milkshake'           }, desc: { fr: 'Parfum au choix, Fruits secs', en: 'Flavour of your choice, Dried fruits' }, price: '13,000', bestseller: true }
+    ]
+  },
+
+  // ── COCKTAIL ────────────────────────────────────────────
+  {
+    id: 'cocktail',
+    label: { fr: 'Cocktail', en: 'Cocktail' },
+    icon: '🍸',
+    items: [
+      { name: { fr: 'Cocktail Enjoy',    en: 'Enjoy Cocktail'    }, desc: { fr: 'Fraise, Banane, Cassis',           en: 'Strawberry, Banana, Blackcurrant'       }, price: '8,000',  bestseller: false },
+      { name: { fr: 'Cocktail Galaxy',   en: 'Galaxy Cocktail'   }, desc: { fr: 'Pomme, Ananas, Menthe',            en: 'Apple, Pineapple, Mint'                 }, price: '8,000',  bestseller: false },
+      { name: { fr: 'Cocktail Power',    en: 'Power Cocktail'    }, desc: { fr: 'Ananas, Kiwi, Menthe, Basilic',    en: 'Pineapple, Kiwi, Mint, Basil'           }, price: '8,500',  bestseller: false },
+      { name: { fr: 'Cocktail Lovely',   en: 'Lovely Cocktail'   }, desc: { fr: 'Avocat, Banane, Datte',            en: 'Avocado, Banana, Date'                  }, price: '13,000', bestseller: true  },
+      { name: { fr: 'Cocktail Energy',   en: 'Energy Cocktail'   }, desc: { fr: 'Datte, Banane, Miel, Fruits secs', en: 'Date, Banana, Honey, Dried Fruits'      }, price: '13,000', bestseller: true  },
+      { name: { fr: 'Cocktail Blue Sea', en: 'Blue Sea Cocktail' }, desc: { fr: 'Ananas, Banane, Noix de coco',     en: 'Pineapple, Banana, Coconut'             }, price: '9,000',  bestseller: false },
+      { name: { fr: 'Cocktail Summer',   en: 'Summer Cocktail'   }, desc: { fr: 'Menthe, Citron, Cassis, Glace citron', en: 'Mint, Lemon, Blackcurrant, Lemon Sorbet' }, price: '7,500', bestseller: false }
+    ]
+  },
+
+  // ── MOJITO ──────────────────────────────────────────────
+  {
+    id: 'mojito',
+    label: { fr: 'Mojito', en: 'Mojito' },
+    icon: '🌿',
+    items: [
+      { name: { fr: 'Virgin Mojito',      en: 'Virgin Mojito'       }, desc: { fr: '', en: '' },                                price: '5,000',  bestseller: false },
+      { name: { fr: 'Mojito Red Sun',     en: 'Red Sun Mojito'      }, desc: { fr: 'Fruits rouges', en: 'Red berries' },        price: '7,000',  bestseller: false },
+      { name: { fr: 'Mojito Pina Colada', en: 'Pina Colada Mojito'  }, desc: { fr: 'Ananas, Noix de coco', en: 'Pineapple, Coconut' }, price: '8,000', bestseller: false },
+      { name: { fr: 'Mojito Blue Sun',    en: 'Blue Sun Mojito'     }, desc: { fr: 'Fruits des bois', en: 'Wild berries' },     price: '7,000',  bestseller: false },
+      { name: { fr: 'Mojito Full Power',  en: 'Full Power Mojito'   }, desc: { fr: 'Blue & Red mix', en: 'Blue & Red mix' },    price: '11,000', bestseller: true  }
+    ]
+  },
+
+  // ── JUS ─────────────────────────────────────────────────
+  {
+    id: 'jus',
+    label: { fr: 'Jus', en: 'Juice' },
+    icon: '🍊',
+    items: [
+      { name: { fr: 'Jus Fruits des Bois', en: 'Wild Berry Juice'    }, desc: { fr: '', en: '' }, price: '6,000', bestseller: false },
+      { name: { fr: 'Jus Orange',          en: 'Orange Juice'        }, desc: { fr: '', en: '' }, price: '4,000', bestseller: true  },
+      { name: { fr: 'Jus Fraise',          en: 'Strawberry Juice'    }, desc: { fr: '', en: '' }, price: '5,000', bestseller: false },
+      { name: { fr: 'Jus Ananas',          en: 'Pineapple Juice'     }, desc: { fr: '', en: '' }, price: '7,000', bestseller: false },
+      { name: { fr: 'Citronnade',          en: 'Lemonade'            }, desc: { fr: '', en: '' }, price: '4,000', bestseller: false },
+      { name: { fr: 'Citronnade Amande',   en: 'Almond Lemonade'     }, desc: { fr: '', en: '' }, price: '6,000', bestseller: false },
+      { name: { fr: 'Citronnade Fraise',   en: 'Strawberry Lemonade' }, desc: { fr: '', en: '' }, price: '5,500', bestseller: false },
+      { name: { fr: 'Citronnade Menthe',   en: 'Mint Lemonade'       }, desc: { fr: '', en: '' }, price: '5,000', bestseller: false },
+      { name: { fr: 'Jus Banane',          en: 'Banana Juice'        }, desc: { fr: '', en: '' }, price: '7,000', bestseller: false },
+      { name: { fr: 'Jus Detox Healthy',   en: 'Healthy Detox Juice' }, desc: { fr: '', en: '' }, price: '5,000', bestseller: false },
+      { name: { fr: 'Jus Pêche',          en: 'Peach Juice'         }, desc: { fr: '', en: '' }, price: '5,000', bestseller: false },
+      { name: { fr: 'Jus Mangue',          en: 'Mango Juice'         }, desc: { fr: '', en: '' }, price: '7,000', bestseller: false }
+    ]
+  },
+
+  // ── SMOOTHIE ────────────────────────────────────────────
+  {
+    id: 'smoothie',
+    label: { fr: 'Smoothie', en: 'Smoothie' },
+    icon: '🍹',
+    items: [
+      { name: { fr: 'Pina Colada',   en: 'Pina Colada'         }, desc: { fr: 'Ananas, Noix de coco', en: 'Pineapple, Coconut' }, price: '6,000', bestseller: false },
+      { name: { fr: 'Fraise Banane', en: 'Strawberry Banana'   }, desc: { fr: '', en: '' },                                       price: '7,000', bestseller: false },
+      { name: { fr: 'Kiwi Banane',   en: 'Kiwi Banana'         }, desc: { fr: '', en: '' },                                       price: '8,000', bestseller: false },
+      { name: { fr: 'Fruits Rouges', en: 'Red Berries'          }, desc: { fr: '', en: '' },                                       price: '6,500', bestseller: false },
+      { name: { fr: 'Tropical',      en: 'Tropical'             }, desc: { fr: 'Ananas, Banane', en: 'Pineapple, Banana' },        price: '7,500', bestseller: false }
+    ]
+  },
+
+  // ── SOFT DRINK ──────────────────────────────────────────
+  {
+    id: 'soft',
+    label: { fr: 'Soft Drink', en: 'Soft Drink' },
+    icon: '💧',
+    items: [
+      { name: { fr: 'Eau Minérale 0,5L', en: 'Mineral Water 0.5L' }, desc: { fr: '', en: '' },                                       price: '1,200', bestseller: false },
+      { name: { fr: 'Eau Minérale 1L',   en: 'Mineral Water 1L'   }, desc: { fr: '', en: '' },                                       price: '2,000', bestseller: false },
+      { name: { fr: 'Soda',              en: 'Soda'                }, desc: { fr: 'Coca, Fanta, Apla, Sprite, Boga', en: 'Coca-Cola, Fanta, Apla, Sprite, Boga' }, price: '2,500', bestseller: false },
+      { name: { fr: 'Power Drink',       en: 'Energy Drink'        }, desc: { fr: 'Redbull, Shark', en: 'Redbull, Shark' },          price: '8,000', bestseller: false }
+    ]
+  },
+
+  // ── CRÊPE ───────────────────────────────────────────────
+  {
+    id: 'crepe',
+    label: { fr: 'Crêpe', en: 'Crêpe' },
+    icon: '🥞',
+    items: [
+      { name: { fr: 'Crêpe Chocolat',     en: 'Chocolate Crêpe'       }, desc: { fr: '', en: '' },                                                   price: '7,000',  bestseller: false },
+      { name: { fr: 'Crêpe Nutella',      en: 'Nutella Crêpe'         }, desc: { fr: '', en: '' },                                                   price: '8,000',  bestseller: false },
+      { name: { fr: 'Crêpe Bananella',    en: 'Bananella Crêpe'       }, desc: { fr: 'Nutella, Banane', en: 'Nutella, Banana' },                     price: '10,000', bestseller: false },
+      { name: { fr: 'Crêpe Noisella',     en: 'Noisella Crêpe'        }, desc: { fr: 'Nutella, Fruits secs', en: 'Nutella, Dried Fruits' },           price: '10,000', bestseller: false },
+      { name: { fr: 'Crêpe Spéculos',     en: 'Speculoos Crêpe'       }, desc: { fr: '', en: '' },                                                   price: '8,000',  bestseller: false },
+      { name: { fr: 'Crêpe Nut Party',    en: 'Nut Party Crêpe'       }, desc: { fr: 'Nutella, Fruits secs, Kinder, Chocolat M&Ms', en: 'Nutella, Dried Fruits, Kinder, M&Ms Chocolate' }, price: '15,000', bestseller: true },
+      { name: { fr: 'Crêpe Pistache',     en: 'Pistachio Crêpe'       }, desc: { fr: '', en: '' },                                                   price: '9,000',  bestseller: false },
+      { name: { fr: 'Crêpe Morjene',      en: 'Morjene Crêpe'         }, desc: { fr: '', en: '' },                                                   price: '6,000',  bestseller: false },
+      { name: { fr: 'Crêpe Jambo Cheesy', en: 'Ham & Cheese Crêpe'    }, desc: { fr: 'Fromage, Jambon', en: 'Cheese, Ham' },                         price: '7,500',  bestseller: false },
+      { name: { fr: 'Crêpe Tuna Cheesy',  en: 'Tuna & Cheese Crêpe'   }, desc: { fr: 'Fromage, Thon', en: 'Cheese, Tuna' },                          price: '8,000',  bestseller: false },
+      { name: { fr: 'Crêpe Joseph Salée', en: 'Joseph Savoury Crêpe'  }, desc: { fr: 'Fromage, Jambon, Thon, Œuf', en: 'Cheese, Ham, Tuna, Egg' },   price: '10,000', bestseller: true  }
+    ]
+  },
+
+  // ── PANCAKE ─────────────────────────────────────────────
+  {
+    id: 'pancake',
+    label: { fr: 'Pancake', en: 'Pancake' },
+    icon: '🫓',
+    items: [
+      { name: { fr: 'Pancake Chocolat',  en: 'Chocolate Pancake'  }, desc: { fr: '', en: '' },                                                   price: '7,000',  bestseller: false },
+      { name: { fr: 'Pancake Nutella',   en: 'Nutella Pancake'    }, desc: { fr: '', en: '' },                                                   price: '9,000',  bestseller: false },
+      { name: { fr: 'Pancake Pistache',  en: 'Pistachio Pancake'  }, desc: { fr: '', en: '' },                                                   price: '9,000',  bestseller: false },
+      { name: { fr: 'Pancake Spéculos',  en: 'Speculoos Pancake'  }, desc: { fr: '', en: '' },                                                   price: '8,000',  bestseller: false },
+      { name: { fr: 'Pancake Nut Party', en: 'Nut Party Pancake'  }, desc: { fr: 'Nutella, Fruits secs, Kinder, Chocolat M&Ms', en: 'Nutella, Dried Fruits, Kinder, M&Ms Chocolate' }, price: '15,000', bestseller: true }
+    ]
+  },
+
+  // ── GAUFFRE ─────────────────────────────────────────────
+  {
+    id: 'gauffre',
+    label: { fr: 'Gauffre', en: 'Waffle' },
+    icon: '🧇',
+    items: [
+      { name: { fr: 'Gauffre Chocolat',  en: 'Chocolate Waffle'  }, desc: { fr: '', en: '' },                                                        price: '6,000',  bestseller: false },
+      { name: { fr: 'Gauffre Nutella',   en: 'Nutella Waffle'    }, desc: { fr: '', en: '' },                                                        price: '9,000',  bestseller: false },
+      { name: { fr: 'Gauffre Bananella', en: 'Bananella Waffle'  }, desc: { fr: 'Nutella, Banane', en: 'Nutella, Banana' },                          price: '11,000', bestseller: false },
+      { name: { fr: 'Gauffre Pistache',  en: 'Pistachio Waffle'  }, desc: { fr: '', en: '' },                                                        price: '9,000',  bestseller: false },
+      { name: { fr: 'Gauffre Spéculos',  en: 'Speculoos Waffle'  }, desc: { fr: '', en: '' },                                                        price: '8,000',  bestseller: false },
+      { name: { fr: 'Gauffre Nut Party', en: 'Nut Party Waffle'  }, desc: { fr: 'Nutella, Pistache, Kinder, Chocolat M&Ms', en: 'Nutella, Pistachio, Kinder, M&Ms Chocolate' }, price: '15,000', bestseller: true }
+    ]
+  },
+
+  // ── PÂTISSERIE ──────────────────────────────────────────
+  {
+    id: 'patisserie',
+    label: { fr: 'Pâtisserie', en: 'Pastry' },
+    icon: '🎂',
+    items: [
+      { name: { fr: 'Délice',       en: 'Delight'       }, desc: { fr: '', en: '' },                                          price: '3,000', bestseller: false },
+      { name: { fr: 'Cake',         en: 'Cake'           }, desc: { fr: '', en: '' },                                          price: '1,900', bestseller: false },
+      { name: { fr: 'Gâteau',      en: 'Cake Slice'     }, desc: { fr: 'Tiramisu, Opera, Cheesecake…', en: 'Tiramisu, Opera, Cheesecake…' }, price: '6,000', bestseller: false },
+      { name: { fr: 'Viennoiserie', en: 'Pastry / Viennoiserie' }, desc: { fr: '', en: '' },                                  price: '2,500', bestseller: false }
+    ]
+  },
+
+  // ── CHEESECAKE ──────────────────────────────────────────
+  {
+    id: 'cheesecake',
+    label: { fr: 'Cheesecake', en: 'Cheesecake' },
+    icon: '🍰',
+    items: [
+      { name: { fr: 'Cheesecake Chocolat',  en: 'Chocolate Cheesecake'  }, desc: { fr: '', en: '' }, price: '8,000', bestseller: false },
+      { name: { fr: 'Cheesecake Nutella',   en: 'Nutella Cheesecake'    }, desc: { fr: '', en: '' }, price: '9,500', bestseller: false },
+      { name: { fr: 'Cheesecake Pistache',  en: 'Pistachio Cheesecake'  }, desc: { fr: '', en: '' }, price: '9,500', bestseller: true  },
+      { name: { fr: 'Cheesecake Spéculos',  en: 'Speculoos Cheesecake'  }, desc: { fr: '', en: '' }, price: '9,000', bestseller: false },
+      { name: { fr: 'Cheesecake Framboise', en: 'Raspberry Cheesecake'  }, desc: { fr: '', en: '' }, price: '9,000', bestseller: false },
+      { name: { fr: 'Cheesecake Caramel',   en: 'Caramel Cheesecake'    }, desc: { fr: '', en: '' }, price: '9,000', bestseller: false },
+      { name: { fr: 'Cheesecake Oreo',      en: 'Oreo Cheesecake'       }, desc: { fr: '', en: '' }, price: '9,000', bestseller: false }
+    ]
+  },
+
+  // ── OMELETTE ────────────────────────────────────────────
+  {
+    id: 'omelette',
+    label: { fr: 'Omelette', en: 'Omelette' },
+    icon: '🍳',
+    items: [
+      { name: { fr: 'Omelette Cheesy',       en: 'Cheese Omelette'          }, desc: { fr: 'Fromage', en: 'Cheese' },                   price: '5,000', bestseller: false },
+      { name: { fr: 'Omelette Jambo Cheesy', en: 'Ham & Cheese Omelette'    }, desc: { fr: 'Fromage, Jambon', en: 'Cheese, Ham' },       price: '6,000', bestseller: false },
+      { name: { fr: 'Omelette Tuna Cheesy',  en: 'Tuna & Cheese Omelette'   }, desc: { fr: 'Fromage, Thon', en: 'Cheese, Tuna' },        price: '7,000', bestseller: false },
+      { name: { fr: 'Omelette Spéciale',     en: 'Special Omelette'         }, desc: { fr: 'Fromage, Jambon, Thon', en: 'Cheese, Ham, Tuna' }, price: '8,000', bestseller: true }
+    ]
+  },
+
+  // ── JWEJEM ──────────────────────────────────────────────
+  {
+    id: 'jwejem',
+    label: { fr: 'Jwejem', en: 'Jwejem' },
+    icon: '🥗',
+    items: [
+      { name: { fr: 'Jwejem Mini',   en: 'Jwejem Mini'   }, desc: { fr: '', en: '' }, price: '7,000',  bestseller: false },
+      { name: { fr: 'Jwejem Joseph', en: 'Jwejem Joseph' }, desc: { fr: '', en: '' }, price: '12,000', bestseller: true  }
+    ]
+  },
+
+  // ── GLACE ───────────────────────────────────────────────
+  {
+    id: 'glace',
+    label: { fr: 'Glace', en: 'Ice Cream' },
+    icon: '🍦',
+    items: [
+      { name: { fr: '2 Boules', en: '2 Scoops' }, desc: { fr: 'Chocolat, Pistache, Fraise, Citron, Noisette', en: 'Chocolate, Pistachio, Strawberry, Lemon, Hazelnut' }, price: '5,000', bestseller: false },
+      { name: { fr: '3 Boules', en: '3 Scoops' }, desc: { fr: 'Chocolat, Pistache, Fraise, Citron, Noisette', en: 'Chocolate, Pistachio, Strawberry, Lemon, Hazelnut' }, price: '7,000', bestseller: false }
+    ]
+  },
+
+  // ── CHICHA ──────────────────────────────────────────────
+  {
+    id: 'chicha',
+    label: { fr: 'Chicha', en: 'Shisha' },
+    icon: '💨',
+    items: [
+      { name: { fr: 'Chicha Fekher',     en: 'Fekher Shisha'   }, desc: { fr: 'Menthe, Raisin, Pomme', en: 'Mint, Grape, Apple' },                                                        price: '6,000',  bestseller: false },
+      { name: { fr: 'Chicha Love',       en: 'Love Shisha'     }, desc: { fr: '', en: '' },                                                                                               price: '7,000',  bestseller: false },
+      { name: { fr: 'Chicha Chic Money', en: 'Chic Money Shisha'}, desc: { fr: '', en: '' },                                                                                              price: '7,000',  bestseller: false },
+      { name: { fr: 'Chicha Hawaï',     en: 'Hawaii Shisha'   }, desc: { fr: '', en: '' },                                                                                               price: '7,000',  bestseller: false },
+      { name: { fr: 'Chicha Glacée',    en: 'Iced Shisha'     }, desc: { fr: '', en: '' },                                                                                               price: '9,000',  bestseller: false },
+      { name: { fr: 'Chicha Spéciale',  en: 'Special Shisha'  }, desc: { fr: 'Assiette de fruits secs, Parfum au choix, Thé vert, Eau 0,5L', en: 'Dried Fruit Plate, Flavour of Choice, Green Tea, Water 0.5L' }, price: '12,000', bestseller: true },
+      { name: { fr: 'Chicha Pack',      en: 'Shisha Pack'     }, desc: { fr: 'Chicha au choix, Thé vert, Eau 0,5L', en: 'Shisha of your choice, Green Tea, Water 0.5L' },               price: '9,000',  bestseller: false }
+    ]
+  }
+];
+
+// ============================================================
+//   RENDER ENGINE
+// ============================================================
+const mainContent = document.getElementById('mainContent');
+const noResults   = document.getElementById('no-results');
+
+function formatPrice(price) {
+  return `${price} <span class="price-unit">TND</span>`;
+}
+
+function t(obj) {
+  return obj[currentLang] || obj['fr'];
+}
+
+function getBadgeLabel() {
+  return ui[currentLang].bestsellerBadge;
+}
+
+function renderCard(item, delay = 0) {
+  const name = t(item.name);
+  const desc = t(item.desc);
+  const badge = getBadgeLabel();
+
+  if (item.formule) {
+    return `
+      <div class="formule-card ${item.bestseller ? 'bestseller' : ''}" style="animation-delay:${delay}ms">
+        <div class="formule-name">${name}</div>
+        ${desc ? `<div class="formule-desc">${desc}</div>` : ''}
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:10px;">
+          <div class="formule-price">${item.price} <span style="font-size:0.75rem;font-family:Inter,sans-serif;color:rgba(245,240,232,0.6);">TND</span></div>
+          ${item.bestseller ? `<span class="badge-bestseller" style="background:rgba(201,168,76,0.2);color:#C9A84C;border-color:rgba(201,168,76,0.3);">${badge}</span>` : ''}
+        </div>
+      </div>`;
+  }
+
+  return `
+    <div class="menu-card ${item.bestseller ? 'bestseller' : ''}" style="animation-delay:${delay}ms">
+      <div class="card-left">
+        <div class="card-name">${name}</div>
+        ${desc ? `<div class="card-desc">${desc}</div>` : ''}
+        ${item.bestseller ? `
+        <div class="card-badges">
+          <span class="badge-bestseller">${badge}</span>
+        </div>` : ''}
+      </div>
+      <div class="card-right">
+        <div class="card-price">${formatPrice(item.price)}</div>
+      </div>
+    </div>`;
+}
+
+function renderSections(filter = '', catFilter = 'all') {
+  let html = '';
+  let totalVisible = 0;
+
+  menuData.forEach(section => {
+    if (catFilter !== 'all' && section.id !== catFilter) return;
+
+    const lang = currentLang;
+    const filteredItems = filter
+      ? section.items.filter(it =>
+          t(it.name).toLowerCase().includes(filter) ||
+          t(it.desc).toLowerCase().includes(filter)
+        )
+      : section.items;
+
+    if (filteredItems.length === 0) return;
+    totalVisible += filteredItems.length;
+
+    html += `
+      <div class="menu-section" data-section="${section.id}">
+        <div class="section-header">
+          <div class="section-icon">${section.icon}</div>
+          <div class="section-title">${t(section.label)}</div>
+          <div class="section-divider"></div>
+        </div>
+        ${filteredItems.map((item, i) => renderCard(item, i * 40)).join('')}
+      </div>`;
+  });
+
+  const existing = mainContent.querySelectorAll('.menu-section');
+  existing.forEach(el => el.remove());
+
+  mainContent.insertAdjacentHTML('beforeend', html);
+
+  noResults.style.display = totalVisible === 0 ? 'block' : 'none';
+}
+
+// Initial render
+renderSections();
+
+// ============================================================
+//   CATEGORY FILTER
+// ============================================================
+let activeCat    = 'all';
+let activeSearch = '';
+
+document.querySelectorAll('.cat-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    activeCat = pill.dataset.cat;
+    renderSections(activeSearch, activeCat);
+    pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    window.scrollTo({ top: document.querySelector('.cat-nav').offsetTop - 10, behavior: 'smooth' });
+  });
+});
+
+// ============================================================
+//   SEARCH
+// ============================================================
+const searchInput = document.getElementById('searchInput');
+const clearSearch = document.getElementById('clearSearch');
+
+searchInput.addEventListener('input', () => {
+  activeSearch = searchInput.value.toLowerCase().trim();
+  clearSearch.style.display = activeSearch ? 'block' : 'none';
+
+  if (activeSearch) {
+    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+    document.querySelector('[data-cat="all"]').classList.add('active');
+    activeCat = 'all';
+  }
+
+  renderSections(activeSearch, activeCat);
+});
+
+clearSearch.addEventListener('click', () => {
+  searchInput.value = '';
+  activeSearch = '';
+  clearSearch.style.display = 'none';
+  renderSections('', activeCat);
+  searchInput.focus();
+});
+
+// ============================================================
+//   LANGUAGE TOGGLE
+// ============================================================
+const langToggle = document.getElementById('langToggle');
+const langFlag   = document.getElementById('langFlag');
+const langLabel  = document.getElementById('langLabel');
+const langToast  = document.getElementById('langToast');
+const catLabels  = document.querySelectorAll('.cat-label');
+const catPills   = document.querySelectorAll('.cat-pill');
+
+let toastTimer = null;
+
+function showToast(message) {
+  langToast.textContent = message;
+  langToast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => langToast.classList.remove('show'), 2200);
+}
+
+function updateUI() {
+  const L = ui[currentLang];
+
+  // Button
+  langFlag.textContent  = L.langFlag;
+  langLabel.textContent = L.langLabel;
+
+  // Search placeholder
+  searchInput.placeholder = L.searchPlaceholder;
+
+  // No results text
+  document.getElementById('noResultsText').innerHTML = L.noResults;
+
+  // Footer credit
+  document.getElementById('footerCredit').innerHTML = `${L.footerCredit} <span>Wael Thamri</span>`;
+
+  // Hero since
+  document.getElementById('heroSince').textContent = L.heroSince;
+
+  // Category pill labels
+  catPills.forEach((pill, i) => {
+    const span = pill.querySelector('.cat-label');
+    if (span && L.catLabels[i] !== undefined) {
+      span.textContent = L.catLabels[i];
+    }
+  });
+
+  // Re-render menu
+  renderSections(activeSearch, activeCat);
+
+  // Toast
+  showToast(L.toast);
+}
+
+langToggle.addEventListener('click', () => {
+  currentLang = currentLang === 'fr' ? 'en' : 'fr';
+
+  // Pop animation
+  langToggle.classList.remove('pop');
+  void langToggle.offsetWidth; // force reflow
+  langToggle.classList.add('pop');
+
+  updateUI();
+});
+
+// ============================================================
+//   SCROLL TO TOP
+// ============================================================
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+window.addEventListener('scroll', () => {
+  scrollTopBtn.classList.toggle('visible', window.scrollY > 300);
+});
+
+scrollTopBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
